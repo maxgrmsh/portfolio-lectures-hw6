@@ -52,5 +52,6 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 - План сайту: `docs/plan.html`.
 - Спільне для всіх сторінок (навігація, футер): `docs/layout.md`.
 - Опис головної сторінки (секції, `id`, поведінка на 375, 768, 1024, 1440): `docs/homepage.md`.
+- Опис сторінки «Контакти» (`/contact`: секції, `id`, поведінка на 375, 768, 1024, 1440): `docs/contact.md`.
 - Опис сторінки «Про мене» (секції, `id`, поведінка на 375, 768, 1024, 1440): `docs/about.md`.
 - Storybook: `/storybook` на живому сайті.

@@ -3,7 +3,7 @@ import { Button } from "@/components/Button/Button";
 /**
  * Заклик (id: about-cta). Опис — docs/about.md, розділ «Заклик».
  * Картка з рамкою, як секція заявки. 375: текст, під ним кнопка на всю ширину; від 768: текст ліворуч, кнопка праворуч.
- * Коли з'явиться сторінка «Контакти», кнопка веде на /contact.
+ * Кнопка веде на /contact.
  */
 export function AboutCta() {
   return (
@@ -19,7 +19,7 @@ export function AboutCta() {
         Якщо у вашій команді багато ручної рутини, розкажіть, що саме забирає час.
       </p>
       <div className="grid md:block md:shrink-0">
-        <Button href="/#contact" size="lg">
+        <Button href="/contact" size="lg">
           Написати мені
         </Button>
       </div>
