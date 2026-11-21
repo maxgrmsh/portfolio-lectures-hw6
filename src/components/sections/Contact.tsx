@@ -1,4 +1,9 @@
+import Link from "next/link";
 import { ContactForm } from "./ContactForm";
+
+// Стиль посилання в тексті: той самий, що в ContactChannels, розмір — як у рядка про час відповіді.
+const linkStyle =
+  "underline decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 /**
  * Секція «Заявка» (id: contact). Опис — docs/homepage.md, розділ «Заявка».
@@ -24,7 +29,15 @@ export function Contact() {
           Можна без готового ТЗ: опишіть, який процес з&apos;їдає час і скільки людей у ньому.
         </p>
       </div>
-      <ContactForm />
+      <div className="flex flex-col gap-3">
+        <ContactForm />
+        <p className="font-sans text-caption text-ink-muted">
+          Інші способи зв&apos;язку — на сторінці{" "}
+          <Link href="/contact" className={linkStyle}>
+            „Контакти“
+          </Link>
+        </p>
+      </div>
     </section>
   );
 }

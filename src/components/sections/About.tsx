@@ -1,40 +1,27 @@
+import Link from "next/link";
 import { SectionHeader } from "./SectionHeader";
 
-const facts = [
-  { value: "7+ років", label: "у дизайні" },
-  { value: "4 роки", label: "дизайнером у Ґвара Медіа" },
-  { value: "ЦЕДЕМ", label: "тренер з автоматизації для журналістів" },
-  { value: "Зараз", label: "GoIT" },
-];
+// Стиль посилання в тексті: той самий, що в ContactChannels.
+const linkStyle =
+  "font-sans text-lead text-ink underline decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 /**
  * Секція «Про мене» (id: about). Опис — docs/homepage.md, розділ «Про мене».
- * 375 і 768: текст, під ним факти; від 1024: текст ліворуч, факти праворуч.
+ * Абзац і під ним посилання на /about; решта вмісту — на сторінці /about.
+ * 375: текст на всю ширину; від 768: ширина тексту обмежена (до 576 px).
  */
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="flex scroll-mt-8 flex-col gap-8">
       <SectionHeader id="about-title" index="03" label="Про мене" title="Коротко про мене" />
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-section">
-        <div className="flex flex-col gap-4 font-sans text-lead text-ink md:max-w-xl">
-          <p>
-            Понад 7 років у дизайні, з них 4 роки дизайнером у Ґвара Медіа, зараз — у GoIT. Тому знаю, як працює
-            редакція, зсередини.
-          </p>
-          <p>
-            Чесно: професійно кодити не вмію. Але збираю робочі інструменти з AI та агентами й навчаю цього команди,
-            зокрема журналістів на тренінгах ЦЕДЕМ.
-          </p>
-        </div>
-        <dl className="grid grid-cols-2 border-t-2 border-line">
-          {facts.map((fact) => (
-            // Підпис — термін (dt), число — значення (dd); візуально число зверху.
-            <div key={fact.value} className="flex flex-col-reverse justify-end gap-2 border-b-2 border-line py-4 pr-4">
-              <dt className="font-sans text-body text-ink-muted">{fact.label}</dt>
-              <dd className="font-mono text-heading text-ink">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+      <div className="flex flex-col items-start gap-4 md:max-w-xl">
+        <p className="font-sans text-lead text-ink">
+          Понад 7 років у дизайні, з них 4 роки дизайнером у Ґвара Медіа, зараз — у GoIT. Автоматизую рутину редакцій і
+          невеликих команд з AI та агентами й навчаю цього журналістів на тренінгах ЦЕДЕМ.
+        </p>
+        <Link href="/about" className={linkStyle}>
+          Більше про мене
+        </Link>
       </div>
     </section>
   );
