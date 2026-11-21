@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
 
 export interface NavItem {
@@ -14,14 +15,18 @@ export interface NavItem {
 export interface NavProps {
   /** Пункти меню по порядку. */
   items: NavItem[];
-  /** Адреса активного пункту (сторінка, на якій зараз людина). Збігається з `href` одного з пунктів. */
-  current?: string;
   /** Текст кнопки праворуч. Без нього кнопки немає. */
   ctaLabel?: string;
   /** Адреса кнопки праворуч. */
   ctaHref?: string;
   /** Чи відкрите меню на вузькому екрані одразу. Для перегляду в Storybook; на сайті не задавайте. */
   defaultOpen?: boolean;
+}
+
+/** Чи веде `href` на сторінку `pathname`. Якорі (`/#about`) активними не бувають: вони ведуть у секцію, а не на сторінку. */
+function isActive(href: string, pathname: string) {
+  if (href.includes("#")) return false;
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
@@ -34,10 +39,19 @@ function itemClass(active: boolean) {
 }
 
 /** Логотип: імʼя моноширинним шрифтом і блок-курсор accent. */
-function Logo() {
+function Logo({ active }: { active: boolean }) {
   return (
-    <Link href="/" className={`flex items-center gap-1 rounded-control ${focusRing}`} aria-label="maxharmash, на головну">
-      <span className="font-mono text-heading text-ink">maxharmash</span>
+    <Link
+      href="/"
+      aria-current={active ? "page" : undefined}
+      className={`flex items-center gap-1 rounded-control ${focusRing}`}
+      aria-label="maxharmash, на головну"
+    >
+      <span
+        className={`font-mono text-heading text-ink decoration-2 underline-offset-8 ${active ? "underline decoration-accent" : ""}`}
+      >
+        maxharmash
+      </span>
       <span aria-hidden="true" className="h-5 w-3 bg-accent" />
     </Link>
   );
@@ -45,17 +59,32 @@ function Logo() {
 
 /**
  * Навігація сайту: логотип, пункти меню, кнопка праворуч.
- * До 1024px (375 і 768) пункти ховаються за кнопкою «Меню».
+ * Активну сторінку визначає сам компонент через `usePathname`.
+ * До 1024px (375 і 768) пункти ховаються за кнопкою «Меню» (патерн disclosure).
  */
-export function Nav({ items, current, ctaLabel, ctaHref, defaultOpen = false }: NavProps) {
+export function Nav({ items, ctaLabel, ctaHref, defaultOpen = false }: NavProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(defaultOpen);
+  const [openedOn, setOpenedOn] = useState(pathname);
   const panelId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Escape закриває відкрите меню.
+  // Адреса змінилася: меню закривається (стан міняємо під час рендеру, без ефекту).
+  if (openedOn !== pathname) {
+    setOpenedOn(pathname);
+    setOpen(false);
+  }
+
+  const close = () => setOpen(false);
+
+  // Escape закриває меню й повертає фокус на кнопку.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -64,7 +93,7 @@ export function Nav({ items, current, ctaLabel, ctaHref, defaultOpen = false }: 
   return (
     <nav aria-label="Основне меню" className="relative z-20 flex flex-col">
       <div className="flex items-center justify-between gap-6 py-4">
-        <Logo />
+        <Logo active={pathname === "/"} />
 
         {/* Від 1024px: пункти в рядок. */}
         <ul className="hidden items-center gap-8 lg:flex">
@@ -72,8 +101,8 @@ export function Nav({ items, current, ctaLabel, ctaHref, defaultOpen = false }: 
             <li key={item.href}>
               <Link
                 href={item.href}
-                aria-current={item.href === current ? "page" : undefined}
-                className={itemClass(item.href === current)}
+                aria-current={isActive(item.href, pathname) ? "page" : undefined}
+                className={itemClass(isActive(item.href, pathname))}
               >
                 {item.label}
               </Link>
@@ -90,11 +119,12 @@ export function Nav({ items, current, ctaLabel, ctaHref, defaultOpen = false }: 
 
         {/* Вузький екран: кнопка, що розгортає меню. */}
         <button
+          ref={buttonRef}
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}
-          className={`flex cursor-pointer items-center gap-2 rounded-control border-2 border-ink-muted px-4 py-2 font-mono text-label uppercase text-ink hover:border-ink lg:hidden ${focusRing}`}
+          className={`flex cursor-pointer items-center gap-2 rounded-control border-2 border-ink-muted px-4 py-3 font-mono text-label uppercase text-ink hover:border-ink lg:hidden ${focusRing}`}
         >
           <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none">
             {open ? (
@@ -103,7 +133,7 @@ export function Nav({ items, current, ctaLabel, ctaHref, defaultOpen = false }: 
               <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="2" />
             )}
           </svg>
-          {open ? "Закрити" : "Меню"}
+          Меню
         </button>
       </div>
 
@@ -118,9 +148,9 @@ export function Nav({ items, current, ctaLabel, ctaHref, defaultOpen = false }: 
             <li key={item.href}>
               <Link
                 href={item.href}
-                aria-current={item.href === current ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={`block py-3 ${itemClass(item.href === current)}`}
+                aria-current={isActive(item.href, pathname) ? "page" : undefined}
+                onClick={close}
+                className={`block py-4 ${itemClass(isActive(item.href, pathname))}`}
               >
                 {item.label}
               </Link>
@@ -129,7 +159,7 @@ export function Nav({ items, current, ctaLabel, ctaHref, defaultOpen = false }: 
         </ul>
         {ctaLabel && ctaHref && (
           <div className="pb-4">
-            <Button href={ctaHref} variant="secondary" size="md">
+            <Button href={ctaHref} variant="secondary" size="lg" onClick={close}>
               {ctaLabel}
             </Button>
           </div>

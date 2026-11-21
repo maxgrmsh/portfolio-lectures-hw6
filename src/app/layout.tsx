@@ -10,11 +10,10 @@ export const metadata: Metadata = {
     "AI-автоматизація рутинних процесів для медіа й невеликих команд.",
 };
 
-// Пункти меню ведуть на якорі секцій головної; початковий «/» дозволяє працювати з будь-якої сторінки.
+// Пункти меню ведуть на сторінки, що існують. Ім'я зліва (логотип) веде на «/».
 const navItems = [
-  { label: "Як я працюю", href: "/#process" },
-  { label: "Про мене", href: "/#about" },
-  { label: "Контакти", href: "/#contact" },
+  { label: "Про мене", href: "/about" },
+  { label: "Контакти", href: "/contact" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

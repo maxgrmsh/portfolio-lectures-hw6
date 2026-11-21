@@ -28,7 +28,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 - `Button` — кнопка або посилання-кнопка: `primary` (accent) і `secondary` (межа ink-muted), розміри `md` і `lg`, вимкнений стан з поясненням `disabledReason`.
 - `TextField` — текстове поле з підписом над ним: помилка з іконкою й текстом danger (з прихованим префіксом «Помилка:»), підказка, вимкнений стан; `multiline` — багаторядкове, `autoComplete`, власний `id`.
 - `WorkCard` — картка роботи: обкладинка, номер і назва, опис; уся картка — посилання.
-- `Nav` — навігація: логотип, пункти з активним станом, кнопка праворуч; до 1024px (375 і 768) згортається в «Меню».
+- `Nav` — навігація: ім'я-логотип → `/`, пункти «Про мене» → `/about` і «Контакти» → `/contact`, кнопка праворуч. Активну сторінку визначає сам через `usePathname` (`aria-current="page"`), пропа `current` немає. До 1024px (375 і 768) пункти за кнопкою «Меню» (disclosure: `aria-expanded`, `aria-controls`, `hidden`, Escape повертає фокус на кнопку, закривається при зміні адреси й після кліку на пункт); поле натискання кнопки й пунктів не менше 44×44. `'use client'` лише в `Nav.tsx`, `app/layout.tsx` серверний. Історії Nav: `parameters.nextjs.appDirectory: true` і `navigation.pathname`.
 
 ## Форма заявки
 
