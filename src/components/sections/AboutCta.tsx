@@ -1,0 +1,28 @@
+import { Button } from "@/components/Button/Button";
+
+/**
+ * Заклик (id: about-cta). Опис — docs/about.md, розділ «Заклик».
+ * Картка з рамкою, як секція заявки. 375: текст, під ним кнопка на всю ширину; від 768: текст ліворуч, кнопка праворуч.
+ * Коли з'явиться сторінка «Контакти», кнопка веде на /contact.
+ */
+export function AboutCta() {
+  return (
+    <section
+      id="about-cta"
+      aria-labelledby="about-cta-title"
+      className="grid scroll-mt-8 gap-8 rounded-card border-2 border-ink bg-canvas p-4 md:flex md:items-center md:justify-between md:p-8"
+    >
+      <h2 id="about-cta-title" className="sr-only">
+        Написати мені
+      </h2>
+      <p className="font-sans text-lead text-ink md:max-w-xl">
+        Якщо у вашій команді багато ручної рутини, розкажіть, що саме забирає час.
+      </p>
+      <div className="grid md:block md:shrink-0">
+        <Button href="/#contact" size="lg">
+          Написати мені
+        </Button>
+      </div>
+    </section>
+  );
+}
