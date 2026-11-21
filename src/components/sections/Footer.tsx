@@ -1,14 +1,14 @@
 const links = [
-  { label: "Як я працюю", href: "#process" },
-  { label: "Про мене", href: "#about" },
-  { label: "Заявка", href: "#contact" },
+  { label: "Як я працюю", href: "/#process" },
+  { label: "Про мене", href: "/#about" },
+  { label: "Заявка", href: "/#contact" },
 ];
 
 const linkClass =
   "rounded-control font-mono text-label uppercase text-ink-muted underline-offset-8 decoration-2 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 /**
- * Футер головної (id: footer). Опис — docs/homepage.md, розділ «Футер».
+ * Футер головної (id: footer). Опис — docs/layout.md.
  * 375: усе одне під одним; від 768: логотип і рік зліва, посилання в рядок справа.
  */
 export function Footer() {

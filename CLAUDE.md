@@ -18,6 +18,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 - Одна гілка `main`; кожен пуш у `main` публікує сайт.
 - Ширини курсу → префікси Tailwind: 375 — без префікса, 768 — md:, 1024 — lg:, 1440 — xl: (діє від 1280). sm: і 2xl: не використовуємо.
 - Жодних hex, класів поза `@theme` і значень у квадратних дужках.
+- Шапка і футер — лише в app/layout.tsx, сторінки їх не повторюють.
 - Секції головної — `src/components/sections/`: це частини сторінки, не компоненти системи. Лише в них (і в `src/app`) можна `max-w-page` і `section`. Шапка секції — `SectionHeader` (номер, мітка, заголовок).
 
 ## Компоненти
@@ -49,5 +50,6 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 ## Посилання
 
 - План сайту: `docs/plan.html`.
+- Спільне для всіх сторінок (навігація, футер): `docs/layout.md`.
 - Опис головної сторінки (секції, `id`, поведінка на 375, 768, 1024, 1440): `docs/homepage.md`.
 - Storybook: `/storybook` на живому сайті.
