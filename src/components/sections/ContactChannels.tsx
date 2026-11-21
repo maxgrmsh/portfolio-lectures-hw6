@@ -49,12 +49,12 @@ export function ContactChannels() {
   return (
     <section id="contact-channels" aria-label="Канали зв'язку" className="flex scroll-mt-8 flex-col">
       <ul className="flex flex-col">
-        <li className="grid gap-4 border-b-2 border-line py-6 md:grid-cols-3 md:items-center md:gap-8">
-          <span className="font-mono text-label uppercase text-accent">Пошта</span>
-          <a href={`mailto:${EMAIL}`} className={`min-w-0 break-words ${linkStyle}`}>
+        <li className="grid gap-4 border-b-2 border-line py-6 md:grid-cols-12 md:items-center md:gap-6">
+          <span className="font-mono text-label uppercase text-accent md:col-span-3">Пошта</span>
+          <a href={`mailto:${EMAIL}`} className={`min-w-0 break-words md:col-span-5 ${linkStyle}`}>
             {EMAIL}
           </a>
-          <div className="grid md:justify-self-end">
+          <div className="grid md:col-span-4 md:justify-self-end">
             <Button variant="secondary" size="md" onClick={copyEmail}>
               {COPY_LABEL[copy]}
             </Button>
@@ -64,12 +64,12 @@ export function ContactChannels() {
             </span>
           </div>
         </li>
-        <li className="grid gap-4 border-b-2 border-line py-6 md:grid-cols-3 md:items-center md:gap-8">
-          <span className="font-mono text-label uppercase text-accent">LinkedIn</span>
-          <a href={`https://${LINKEDIN}`} target="_blank" rel="noopener noreferrer" className={`min-w-0 break-words ${linkStyle}`}>
+        <li className="grid gap-4 border-b-2 border-line py-6 md:grid-cols-12 md:items-center md:gap-6">
+          <span className="font-mono text-label uppercase text-accent md:col-span-3">LinkedIn</span>
+          <a href={`https://${LINKEDIN}`} target="_blank" rel="noopener noreferrer" className={`min-w-0 break-words md:col-span-5 ${linkStyle}`}>
             {LINKEDIN}
           </a>
-          <p className="font-sans text-body text-ink-muted md:justify-self-end md:text-right">
+          <p className="font-sans text-body text-ink-muted md:col-span-4 md:justify-self-end md:text-right">
             Відповідаю тут повільніше, ніж на пошту
           </p>
         </li>
