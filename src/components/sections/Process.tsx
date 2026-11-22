@@ -1,3 +1,4 @@
+import { ContactDialogButton } from "./ContactDialog";
 import { SectionHeader } from "./SectionHeader";
 
 const steps = [
@@ -41,6 +42,10 @@ export function Process() {
           </li>
         ))}
       </ol>
+      {/* 375: кнопка на всю ширину; від 768 — за шириною тексту. */}
+      <div className="grid md:flex">
+        <ContactDialogButton variant="secondary">Обговорити свій процес</ContactDialogButton>
+      </div>
     </section>
   );
 }

@@ -19,6 +19,8 @@ export interface NavProps {
   ctaLabel?: string;
   /** Адреса кнопки праворуч. */
   ctaHref?: string;
+  /** Дія кнопки праворуч замість адреси, наприклад відкрити вікно заявки. Має перевагу над `ctaHref`. */
+  onCtaClick?: () => void;
   /** Чи відкрите меню на вузькому екрані одразу. Для перегляду в Storybook; на сайті не задавайте. */
   defaultOpen?: boolean;
 }
@@ -62,7 +64,8 @@ function Logo({ active }: { active: boolean }) {
  * Активну сторінку визначає сам компонент через `usePathname`.
  * До 1024px (375 і 768) пункти ховаються за кнопкою «Меню» (патерн disclosure).
  */
-export function Nav({ items, ctaLabel, ctaHref, defaultOpen = false }: NavProps) {
+export function Nav({ items, ctaLabel, ctaHref, onCtaClick, defaultOpen = false }: NavProps) {
+  const hasCta = Boolean(ctaLabel && (onCtaClick || ctaHref));
   const pathname = usePathname();
   const [open, setOpen] = useState(defaultOpen);
   const [openedOn, setOpenedOn] = useState(pathname);
@@ -108,9 +111,9 @@ export function Nav({ items, ctaLabel, ctaHref, defaultOpen = false }: NavProps)
               </Link>
             </li>
           ))}
-          {ctaLabel && ctaHref && (
+          {hasCta && (
             <li>
-              <Button href={ctaHref} variant="secondary" size="md">
+              <Button href={onCtaClick ? undefined : ctaHref} onClick={onCtaClick} variant="secondary" size="md">
                 {ctaLabel}
               </Button>
             </li>
@@ -157,9 +160,17 @@ export function Nav({ items, ctaLabel, ctaHref, defaultOpen = false }: NavProps)
             </li>
           ))}
         </ul>
-        {ctaLabel && ctaHref && (
+        {hasCta && (
           <div className="pb-4">
-            <Button href={ctaHref} variant="secondary" size="lg" onClick={close}>
+            <Button
+              href={onCtaClick ? undefined : ctaHref}
+              variant="secondary"
+              size="lg"
+              onClick={() => {
+                close();
+                onCtaClick?.();
+              }}
+            >
               {ctaLabel}
             </Button>
           </div>

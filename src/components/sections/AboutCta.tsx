@@ -1,9 +1,10 @@
 import { Button } from "@/components/Button/Button";
+import { ContactDialogButton } from "./ContactDialog";
 
 /**
  * Заклик (id: about-cta). Опис — docs/about.md, розділ «Заклик».
- * Картка з рамкою, як секція заявки. 375: текст, під ним кнопка на всю ширину; від 768: текст ліворуч, кнопка праворуч.
- * Кнопка веде на /contact.
+ * Картка з рамкою, як секція заявки. 375: текст, під ним кнопки на всю ширину; від 768: текст ліворуч, кнопки праворуч.
+ * Основна кнопка веде на /contact, друга відкриває вікно заявки.
  */
 export function AboutCta() {
   return (
@@ -18,10 +19,11 @@ export function AboutCta() {
       <p className="font-sans text-lead text-ink md:max-w-xl">
         Якщо у вашій команді багато ручної рутини, розкажіть, що саме забирає час.
       </p>
-      <div className="grid md:block md:shrink-0">
+      <div className="grid gap-4 md:flex md:shrink-0 md:flex-wrap md:justify-end">
         <Button href="/contact" size="lg">
           Написати мені
         </Button>
+        <ContactDialogButton variant="secondary">Форма тут</ContactDialogButton>
       </div>
     </section>
   );

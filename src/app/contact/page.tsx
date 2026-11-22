@@ -1,6 +1,8 @@
 import { ContactChannels } from "@/components/sections/ContactChannels";
+import { ContactFaq } from "@/components/sections/ContactFaq";
 import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { ContactIntro } from "@/components/sections/ContactIntro";
+import { ContactSteps } from "@/components/sections/ContactSteps";
 
 export default function ContactPage() {
   return (
@@ -8,7 +10,9 @@ export default function ContactPage() {
     <main className="flex flex-col gap-section pb-section">
       <ContactIntro />
       <ContactChannels />
+      <ContactSteps />
       <ContactFormSection />
+      <ContactFaq />
     </main>
   );
 }

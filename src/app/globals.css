@@ -124,6 +124,19 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Відкрите модальне вікно: сторінка під ним не прокручується. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* Питання FAQ (<details>): стандартний трикутник прибираємо, іконку малює секція. */
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
   ::selection {
     background-color: var(--color-accent);
     color: var(--color-ink);

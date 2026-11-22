@@ -13,7 +13,7 @@ export function ContactFormSection() {
     >
       <div className="flex flex-col gap-6">
         <p className="flex items-center gap-2 font-mono text-label uppercase text-accent">
-          <span className="border-thin border-accent px-2 text-caption">02</span>
+          <span className="border-thin border-accent px-2 text-caption">03</span>
           <span>Форма</span>
         </p>
         <h2 id="contact-form-title" className="font-mono text-headline text-ink">

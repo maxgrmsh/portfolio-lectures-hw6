@@ -14,7 +14,7 @@ const facts = [
 export function AboutFacts() {
   return (
     <section id="about-facts" aria-labelledby="about-facts-title" className="flex scroll-mt-8 flex-col gap-8">
-      <SectionHeader id="about-facts-title" index="03" label="Факти" title="Кілька фактів про мене" />
+      <SectionHeader id="about-facts-title" index="04" label="Факти" title="Кілька фактів про мене" />
       <ol className="grid lg:grid-cols-2 lg:gap-x-section">
         {facts.map((fact) => (
           <li key={fact.index} className="flex items-baseline gap-4 border-b-2 border-line py-6">

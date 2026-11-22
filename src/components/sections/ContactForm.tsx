@@ -20,7 +20,10 @@ const TEXT = {
 };
 
 const FIELD_ORDER: ContactField[] = ["name", "email", "message"];
-const fieldId = (field: ContactField) => `contact-${field}`;
+export interface ContactFormProps {
+  /** Префікс `id` полів. Друга форма на сторінці (наприклад, у модальному вікні) бере інший, щоб `id` не повторювались. */
+  idPrefix?: string;
+}
 
 const initialState: ContactState = {
   status: "idle",
@@ -33,7 +36,8 @@ const initialState: ContactState = {
  * Форма заявки: помилки показуються лише після натискання кнопки — зведенням над формою
  * і текстом біля поля. Введене не стирається: сервер повертає значення, поля беруть їх через defaultValue.
  */
-export function ContactForm() {
+export function ContactForm({ idPrefix = "contact" }: ContactFormProps) {
+  const fieldId = (field: ContactField) => `${idPrefix}-${field}`;
   const [state, formAction, pending] = useActionState(sendContact, initialState);
   const summaryRef = useRef<HTMLDivElement>(null);
   // Блокує повторне надсилання, поки триває попереднє: React ставить повторні сабміти в чергу.
@@ -77,10 +81,10 @@ export function ContactForm() {
             <div
               ref={summaryRef}
               tabIndex={-1}
-              aria-labelledby="contact-summary-title"
+              aria-labelledby={`${idPrefix}-summary-title`}
               className="flex flex-col gap-3 rounded-card border-2 border-danger bg-surface p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              <h3 id="contact-summary-title" className="font-mono text-title text-danger">
+              <h3 id={`${idPrefix}-summary-title`} className="font-mono text-title text-danger">
                 {TEXT.summaryTitle}
               </h3>
               <ul className="flex flex-col gap-2">
@@ -133,8 +137,8 @@ export function ContactForm() {
 
           {/* Пастка для ботів: не видно, не досяжна з клавіатури, прихована від скрінрідера. */}
           <div aria-hidden="true" className="sr-only">
-            <label htmlFor="contact-hp">{TEXT.honeypot}</label>
-            <input id="contact-hp" name="hp_check" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+            <label htmlFor={`${idPrefix}-hp`}>{TEXT.honeypot}</label>
+            <input id={`${idPrefix}-hp`} name="hp_check" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
           </div>
 
           <div className="flex flex-col items-stretch gap-3 md:items-start">
