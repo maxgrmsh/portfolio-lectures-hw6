@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
 
-// Заглушки: власник замінить на справжні адреси.
-const EMAIL = "hello@example.com";
-const LINKEDIN = "linkedin.com/in/example";
+// Канали зв’язку: пошта й LinkedIn (текст посилання і повна адреса).
+const EMAIL = "hello@maxharmash.com";
+const LINKEDIN = "linkedin.com/in/maxgrmsh";
+const LINKEDIN_URL = "https://www.linkedin.com/in/maxgrmsh/";
 
 type CopyState = "idle" | "copied" | "failed";
 
@@ -66,7 +67,7 @@ export function ContactChannels() {
         </li>
         <li className="grid gap-4 border-b-2 border-line py-6 md:grid-cols-12 md:items-center md:gap-6">
           <span className="font-mono text-label uppercase text-accent md:col-span-3">LinkedIn</span>
-          <a href={`https://${LINKEDIN}`} target="_blank" rel="noopener noreferrer" className={`min-w-0 break-words md:col-span-5 ${linkStyle}`}>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={`min-w-0 break-words md:col-span-5 ${linkStyle}`}>
             {LINKEDIN}
           </a>
           <p className="font-sans text-body text-ink-muted md:col-span-4 md:justify-self-end md:text-right">
