@@ -63,8 +63,8 @@ export default config({
         cover: fields.image({
           label: "Cover image",
           description: "Image for the case card and the top of the case page.",
-          directory: "public/images/work/{slug}",
-          publicPath: "/images/work/{slug}/",
+          directory: "public/images/work",
+          publicPath: "/images/work/",
         }),
         coverAlt: fields.text({
           label: "Cover description (alt text)",
@@ -77,8 +77,8 @@ export default config({
             "Write paragraphs and insert pictures between them (the + button or drag a file in).",
           options: {
             image: {
-              directory: "public/images/work/{slug}",
-              publicPath: "/images/work/{slug}/",
+              directory: "public/images/work",
+              publicPath: "/images/work/",
             },
           },
         }),
@@ -91,8 +91,8 @@ export default config({
           label: "Social share image (OG)",
           description:
             "Picture shown when the link is shared. Exactly 1200×630 px, JPG or PNG.",
-          directory: "public/images/work/{slug}",
-          publicPath: "/images/work/{slug}/",
+          directory: "public/images/work",
+          publicPath: "/images/work/",
         }),
       },
     }),
