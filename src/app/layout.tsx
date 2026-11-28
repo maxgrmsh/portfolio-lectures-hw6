@@ -2,13 +2,34 @@ import type { Metadata } from "next";
 import { ContactDialogProvider } from "@/components/sections/ContactDialog";
 import { Footer } from "@/components/sections/Footer";
 import { SiteHeader } from "@/components/sections/SiteHeader";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
+const siteTitle = `${SITE_NAME} — портфоліо`;
+const siteDescription = "AI-автоматизація рутинних процесів для медіа й невеликих команд.";
+
+// Next не зливає openGraph і twitter між layout і сторінкою: сторінка, що задає свій openGraph, замінює цей цілком.
+// Тому сторінки з власним openGraph (кейси) самі повторюють siteName, locale і картинку за замовчуванням.
 export const metadata: Metadata = {
-  title: "Максим Гармаш — портфоліо",
-  description:
-    "AI-автоматизація рутинних процесів для медіа й невеликих команд.",
+  metadataBase: new URL(SITE_URL),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "uk_UA",
+    url: "/",
+    title: siteTitle,
+    description: siteDescription,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

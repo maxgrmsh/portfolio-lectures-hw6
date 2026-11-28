@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { WorkBody } from "@/components/sections/WorkBody";
 import { WorkList } from "@/components/sections/WorkList";
+import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/site";
 import { getPublishedWork, getPublishedWorks } from "@/lib/work";
 
 // Сторінка кейсу чекає на slug з адреси: миттєвий перехід зі статичною оболонкою тут не потрібен.
@@ -23,10 +24,22 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const work = await getPublishedWork(slug);
   if (!work) return {};
+
+  const title = `${work.title} — ${SITE_NAME}`;
+  const description = work.summary || undefined;
+  const url = `/work/${work.slug}`;
+  // Картинка з поля OG в адмінці (1200×630); якщо поле порожнє, беремо спільну картинку сайту.
+  const image = work.ogImage
+    ? { url: work.ogImage, width: 1200, height: 630, alt: work.title }
+    : DEFAULT_OG_IMAGE;
+
   return {
-    title: `${work.title} — Максим Гармаш`,
-    description: work.summary || undefined,
-    openGraph: work.ogImage ? { images: [{ url: work.ogImage, width: 1200, height: 630 }] } : undefined,
+    title,
+    description,
+    alternates: { canonical: url },
+    // openGraph не успадковується від layout, тож тут задаємо все потрібне.
+    openGraph: { type: "article", siteName: SITE_NAME, locale: "uk_UA", url, title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
