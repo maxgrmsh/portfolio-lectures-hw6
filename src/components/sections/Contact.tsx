@@ -7,10 +7,11 @@ const linkStyle =
 
 /**
  * Секція «Заявка» (id: contact). Опис — docs/homepage.md, розділ «Заявка».
+ * Номер секції `index` — за порядком на сторінці (на головній «05»).
  * Уся секція — картка з рамкою ink. 375 і 768: одна колонка, форма під заголовком;
  * 1024 і 1440: заголовок ліворуч, форма праворуч.
  */
-export function Contact() {
+export function Contact({ index = "05" }: { index?: string } = {}) {
   return (
     <section
       id="contact"
@@ -19,7 +20,7 @@ export function Contact() {
     >
       <div className="flex flex-col gap-6">
         <p className="flex items-center gap-2 font-mono text-label uppercase text-accent">
-          <span className="border-thin border-accent px-2 text-caption">05</span>
+          <span className="border-thin border-accent px-2 text-caption">{index}</span>
           <span>Заявка</span>
         </p>
         <h2 id="contact-title" className="font-mono text-headline text-ink">
