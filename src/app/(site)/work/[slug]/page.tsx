@@ -125,8 +125,8 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
                 )}
               </dl>
               <div className="hidden flex-col gap-3 border-2 border-ink bg-surface p-4 lg:flex">
-                <p className="font-mono text-title text-ink">Схожа рутина у вашій команді?</p>
-                <p className="font-sans text-body text-ink-muted">Розкажіть про процес — відповім, що можна автоматизувати.</p>
+                <p className="font-mono text-title text-ink">Маєте схожу задачу?</p>
+                <p className="font-sans text-body text-ink-muted">Розкажіть про продукт і терміни — відповім, з чого почати.</p>
                 <Button href="#contact" size="md">
                   Обговорити задачу
                 </Button>

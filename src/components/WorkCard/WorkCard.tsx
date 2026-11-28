@@ -6,7 +6,7 @@ export interface WorkCardProps {
   href: string;
   /** Назва роботи. */
   title: string;
-  /** Короткий опис в один рядок: яку рутину прибрала робота. Порожній — рядка немає. */
+  /** Короткий опис в один рядок: головний результат роботи. Порожній — рядка немає. */
   description?: string;
   /** Обкладинка: статичний імпорт (`import cover from "@/assets/cases/…"`) або адреса з `public/` (`/images/work/…`). Без неї лишається порожня рамка. */
   cover?: StaticImageData | string;

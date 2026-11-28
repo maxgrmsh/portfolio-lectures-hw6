@@ -17,7 +17,7 @@ export async function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className="flex scroll-mt-8 flex-col gap-8">
       <SectionHeader id="work-title" index="03" label="Роботи" title="Що я вже зробив">
-        Кейси про те, як рутина перестала з&apos;їдати робочий день.
+        Застосунки, айдентика, дизайн-системи й сайти — від дослідження до результату.
       </SectionHeader>
       <WorkList works={works} />
       <div className="grid md:flex">
