@@ -74,7 +74,7 @@ const meta = {
     variant: "default",
   },
   render: (args) => (
-    <div className={args.variant === "featured" ? "max-w-page" : "max-w-sm"}>
+    <div className={args.variant === "featured" ? "max-w-5xl" : "max-w-sm"}>
       <WorkCard {...args} />
     </div>
   ),
