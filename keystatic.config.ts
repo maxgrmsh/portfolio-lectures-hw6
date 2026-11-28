@@ -3,7 +3,9 @@ import { collection, config, fields } from "@keystatic/core";
 // Збірка й живий сайт (NODE_ENV=production): адмінка пише кейси прямо в GitHub, у гілку main.
 // Гілок не створюємо: branchPrefix не задаємо, а в адмінці не натискаємо «New branch».
 // Локально (npm run dev): кейси — файли в теці проєкту, без входу в GitHub.
-const isProduction = process.env.NODE_ENV === "production";
+// NEXT_PUBLIC_KEYSTATIC_GITHUB=1 вмикає GitHub-режим і локально: так створюється GitHub App (екран App setup працює лише в dev).
+const isProduction =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
 export default config({
   storage: isProduction
