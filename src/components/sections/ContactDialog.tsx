@@ -29,7 +29,7 @@ export function ContactDialogProvider({ children }: { children: ReactNode }) {
         open={open}
         onClose={() => setOpen(false)}
         title="Розкажіть про задачу"
-        description="Можна без готового ТЗ: опишіть, який процес з'їдає час і скільки людей у ньому."
+        description="Можна без готового ТЗ: опишіть продукт, для кого він і які терміни."
         media={
           <Image src={portrait} alt="" sizes="48px" className="size-12 shrink-0 rounded-card object-cover" />
         }

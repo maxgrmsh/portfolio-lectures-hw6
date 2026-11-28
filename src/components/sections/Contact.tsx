@@ -27,7 +27,7 @@ export function Contact({ index = "05" }: { index?: string } = {}) {
           Розкажіть про задачу
         </h2>
         <p className="font-sans text-lead text-ink-muted">
-          Можна без готового ТЗ: опишіть, який процес з&apos;їдає час і скільки людей у ньому.
+          Можна без готового ТЗ: опишіть продукт, для кого він і які терміни.
         </p>
       </div>
       <div className="flex flex-col gap-3">
