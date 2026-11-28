@@ -5,6 +5,7 @@ import { useContactDialog } from "./ContactDialog";
 
 // Пункти меню ведуть на сторінки, що існують. Ім'я зліва (логотип) веде на «/».
 const navItems = [
+  { label: "Роботи", href: "/work" },
   { label: "Про мене", href: "/about" },
   { label: "Контакти", href: "/contact" },
 ];

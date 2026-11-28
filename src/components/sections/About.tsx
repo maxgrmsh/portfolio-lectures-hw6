@@ -13,7 +13,7 @@ const linkStyle =
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="flex scroll-mt-8 flex-col gap-8">
-      <SectionHeader id="about-title" index="03" label="Про мене" title="Коротко про мене" />
+      <SectionHeader id="about-title" index="04" label="Про мене" title="Коротко про мене" />
       <div className="flex flex-col items-start gap-4 md:max-w-xl">
         <p className="font-sans text-lead text-ink">
           Понад 7 років у дизайні, з них 4 роки дизайнером у Ґвара Медіа, зараз — у GoIT. Автоматизую рутину редакцій і

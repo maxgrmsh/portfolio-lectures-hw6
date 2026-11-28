@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const links = [
   { label: "Як я працюю", href: "/#process" },
+  { label: "Роботи", href: "/work" },
   { label: "Про мене", href: "/about" },
   { label: "Контакти", href: "/contact" },
 ];
