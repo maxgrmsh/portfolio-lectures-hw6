@@ -124,7 +124,7 @@ function render(
     case "h1":
     case "h2":
       return (
-        <h2 key={key} className="pt-4 font-mono text-headline text-ink">
+        <h2 key={key} className="pt-4 font-mono text-heading text-ink">
           {children}
         </h2>
       );
@@ -133,7 +133,7 @@ function render(
     case "h5":
     case "h6":
       return (
-        <h3 key={key} className="pt-2 font-mono text-heading text-ink">
+        <h3 key={key} className="pt-2 font-mono text-title text-ink">
           {children}
         </h3>
       );

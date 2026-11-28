@@ -39,10 +39,14 @@ export function WorkList({ works, featureFirst = false, indexes, headingLevel = 
       )}
       {items.length > 0 && (
         <ul className={`grid gap-8 md:grid-cols-2 ${featureFirst || items.length < 3 ? "" : "lg:grid-cols-3"}`}>
-          {items.map((work, i) => (
-            <li key={work.slug} className="flex">
+          {items.map((work, i) => {
+            // У сітці з великою першою карткою непарна остання не лишається сама: стає великою на всю ширину.
+            const lastAlone = featureFirst && items.length % 2 === 1 && i === items.length - 1;
+            return (
+            <li key={work.slug} className={`flex ${lastAlone ? "md:col-span-2" : ""}`}>
               <div className="w-full">
                 <WorkCard
+                  variant={lastAlone ? "featured" : "default"}
                   headingLevel={headingLevel}
                   href={`/work/${work.slug}`}
                   index={indexOf(featureFirst ? i + 1 : i)}
@@ -56,7 +60,8 @@ export function WorkList({ works, featureFirst = false, indexes, headingLevel = 
                 />
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </div>
