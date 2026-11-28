@@ -10,15 +10,15 @@ export function Hero() {
       <div className="flex min-w-0 flex-1 flex-col gap-6">
         <p className="flex items-start gap-2 font-mono text-label uppercase text-accent">
           <span className="shrink-0 border-thin border-accent px-2 text-caption">01</span>
-          <span>AI-автоматизація · медіа й команди</span>
+          <span>Продуктовий і бренд-дизайн</span>
         </p>
 
         <h1 className="font-mono text-display text-ink">
-          Автоматизую рутинні процеси медіа й невеликих команд з AI та агентами
+          Проєктую продукти й бренди, якими зручно користуватися
         </h1>
 
         <p className="max-w-xl font-sans text-lead text-ink-muted">
-          Щоб люди ставили задачі й ухвалювали рішення, а рутину робили агенти.
+          Застосунки, айдентика, дизайн-системи й сайти: від дослідження до готового дизайну, який доходить до релізу.
         </p>
 
         {/* 375: кнопки на всю ширину одна під одною; від 768 — в рядок. */}

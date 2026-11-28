@@ -3,13 +3,13 @@ import workdesk from "@/assets/about/workdesk.jpg";
 import { SectionHeader } from "./SectionHeader";
 
 const places = [
-  { org: "Ґвара Медіа", role: "Дизайнер, 4 роки", text: "Звідси знаю, як працює редакція зсередини." },
-  { org: "GoIT", role: "Зараз", text: "Працюю й веду курси." },
-  { org: "Neoversity", role: "Курси", text: "Веду курси." },
+  { org: "Ґвара Медіа", role: "Дизайнер, 4 роки", text: "Айдентика, верстка й digital-продукти медіа. Тут я навчився працювати з дедлайнами й великими командами." },
+  { org: "GoIT", role: "Зараз", text: "Працюю дизайнером і веду курси з дизайну." },
+  { org: "Neoversity", role: "Курси", text: "Викладаю UX/UI і дизайн з AI." },
   {
     org: "ЦЕДЕМ",
-    role: "Тренер з автоматизації",
-    text: "Навчаю журналістів. Після першого тренінгу мене запросили постійним тренером.",
+    role: "Тренер",
+    text: "Навчаю журналістів працювати з AI. Після першого тренінгу мене запросили постійним тренером.",
   },
   { org: "Виступи", role: "Лекції й мітапи", text: "Лекція для журналістів ЦЕДЕМ, мітап GoIT." },
 ];
@@ -23,7 +23,7 @@ export function AboutExperience() {
   return (
     <section id="about-experience" aria-labelledby="about-experience-title" className="flex scroll-mt-8 flex-col gap-8">
       <SectionHeader id="about-experience-title" index="02" label="Досвід" title="З чим я працював">
-        Понад 7 років у дизайні: від друку й медіа до автоматизації.
+        Понад 7 років у дизайні: від друку й медіа до продуктів і брендів.
       </SectionHeader>
       <ul className="flex flex-col">
         {places.map((place) => (
@@ -39,7 +39,7 @@ export function AboutExperience() {
       </ul>
       <Image
         src={workdesk}
-        alt="Стіл: газети й друкарські відбитки, блокнот зі схемою процесу і ноутбук зі схемою автоматизації"
+        alt="Стіл: газети й друкарські відбитки, блокнот зі схемою процесу і ноутбук зі схемою процесу"
         sizes="(min-width: 1280px) 1224px, calc(100vw - 32px)"
         placeholder="blur"
         className="aspect-video w-full object-cover"

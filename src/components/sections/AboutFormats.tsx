@@ -4,13 +4,13 @@ import { SectionHeader } from "./SectionHeader";
 const formats = [
   {
     index: "01",
-    title: "Пілот з агентами",
-    text: "Розбираю ваш процес і шукаю кроки, які щодня повторюються руками. Автоматизую один процес, а не все одразу, щоб команда побачила результат за тиждень-два.",
+    title: "Проєкт під ключ",
+    text: "Від дослідження й концепції до готових макетів, дизайн-системи й супроводу розробки. Підходить для нового продукту, редизайну чи айдентики.",
   },
   {
     index: "02",
     title: "Лекція чи воркшоп",
-    text: "Пояснюю команді, як працює автоматизація з AI, і лишаю інструкцію. Так я навчаю журналістів на тренінгах ЦЕДЕМ і студентів у GoIT та Neoversity.",
+    text: "Аудит інтерфейсу, воркшоп з UX чи з дизайну з AI для вашої команди. Так я навчаю студентів у GoIT та Neoversity і журналістів на тренінгах ЦЕДЕМ.",
   },
 ];
 
@@ -23,7 +23,7 @@ export function AboutFormats() {
   return (
     <section id="about-formats" aria-labelledby="about-formats-title" className="flex scroll-mt-8 flex-col gap-8">
       <SectionHeader id="about-formats-title" index="03" label="Формати" title="Зроблю або навчу">
-        Можу автоматизувати процес за команду, а можу показати команді, як це робити самій.
+        Можу спроєктувати продукт чи бренд сам, а можу підсилити вашу команду порадою й навчанням.
       </SectionHeader>
       <ul className="grid gap-6 md:grid-cols-2">
         {formats.map((format) => (
@@ -35,7 +35,7 @@ export function AboutFormats() {
         ))}
       </ul>
       <div className="flex flex-col items-stretch gap-4 md:flex-row md:items-center md:justify-between">
-        <p className="font-sans text-lead text-ink">В обох форматах рішення лишаються за людьми.</p>
+        <p className="font-sans text-lead text-ink">В обох форматах починаю з розмови про ваших користувачів.</p>
         <ContactDialogButton variant="secondary">Обговорити формат</ContactDialogButton>
       </div>
     </section>

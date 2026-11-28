@@ -14,7 +14,7 @@ export function ContactIntro() {
         <h1 className="font-mono text-display text-ink">Контакти</h1>
         <p className="max-w-xl font-sans text-lead text-ink">Розкажіть про задачу або просто напишіть.</p>
         <p className="max-w-xl font-sans text-lead text-ink-muted">
-          У першому листі напишіть, який процес з&apos;їдає час і скільки людей у ньому. Готове ТЗ не потрібне.
+          У першому листі напишіть, що за продукт, для кого він і які терміни. Готове ТЗ не потрібне.
         </p>
       </div>
       <div className="flex flex-col gap-3 rounded-card border-2 border-ink bg-surface p-6 lg:col-span-4">

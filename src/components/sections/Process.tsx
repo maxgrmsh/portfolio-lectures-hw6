@@ -4,18 +4,18 @@ import { SectionHeader } from "./SectionHeader";
 const steps = [
   {
     index: "01",
-    title: "Розбираю ваш процес",
-    text: "Дивлюся, як задача проходить через команду, і шукаю кроки, які щодня повторюються руками.",
+    title: "Досліджую",
+    text: "Говорю з користувачами й командою, дивлюся на конкурентів і дані, щоб зрозуміти справжню задачу.",
   },
   {
     index: "02",
-    title: "Збираю пілот з агентами",
-    text: "Автоматизую один процес, а не все одразу, щоб команда побачила результат за тиждень-два.",
+    title: "Проєктую й тестую",
+    text: "Від схем і прототипів до фінального дизайну. Кожне рішення перевіряю на живих людях до розробки.",
   },
   {
     index: "03",
-    title: "Навчаю й передаю",
-    text: "Пояснюю команді, як працює інструмент, і лишаю інструкцію. Рішення лишаються за людьми.",
+    title: "Передаю й супроводжую",
+    text: "Збираю дизайн-систему й специфікації, працюю з розробниками до релізу й дивлюся на метрики після.",
   },
 ];
 
@@ -28,7 +28,7 @@ export function Process() {
   return (
     <section id="process" aria-labelledby="process-title" className="flex scroll-mt-8 flex-col gap-8">
       <SectionHeader id="process-title" index="02" label="Процес" title="Як я працюю">
-        Три кроки від першої розмови до інструмента, яким команда користується сама.
+        Три кроки від першої розмови до продукту, яким користуються люди.
       </SectionHeader>
       <ol className="flex flex-col">
         {steps.map((step) => (
@@ -44,7 +44,7 @@ export function Process() {
       </ol>
       {/* 375: кнопка на всю ширину; від 768 — за шириною тексту. */}
       <div className="grid md:flex">
-        <ContactDialogButton variant="secondary">Обговорити свій процес</ContactDialogButton>
+        <ContactDialogButton variant="secondary">Обговорити проєкт</ContactDialogButton>
       </div>
     </section>
   );

@@ -17,7 +17,7 @@ export function AboutCta() {
         Написати мені
       </h2>
       <p className="font-sans text-lead text-ink md:max-w-xl">
-        Якщо у вашій команді багато ручної рутини, розкажіть, що саме забирає час.
+        Якщо плануєте новий продукт, редизайн чи айдентику, розкажіть про задачу.
       </p>
       <div className="grid gap-4 md:flex md:shrink-0 md:flex-wrap md:justify-end">
         <Button href="/contact" size="lg">

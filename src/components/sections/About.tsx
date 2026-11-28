@@ -16,8 +16,8 @@ export function About() {
       <SectionHeader id="about-title" index="04" label="Про мене" title="Коротко про мене" />
       <div className="flex flex-col items-start gap-4 md:max-w-xl">
         <p className="font-sans text-lead text-ink">
-          Понад 7 років у дизайні, з них 4 роки дизайнером у Ґвара Медіа, зараз — у GoIT. Автоматизую рутину редакцій і
-          невеликих команд з AI та агентами й навчаю цього журналістів на тренінгах ЦЕДЕМ.
+          Понад 7 років у дизайні, з них 4 роки дизайнером у Ґвара Медіа, зараз — у GoIT. Проєктую застосунки, айдентику й сайти, будую дизайн-системи
+          і викладаю дизайн та роботу з AI у GoIT, Neoversity й на тренінгах ЦЕДЕМ.
         </p>
         <Link href="/about" className={linkStyle}>
           Більше про мене

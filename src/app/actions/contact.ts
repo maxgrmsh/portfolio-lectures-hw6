@@ -28,7 +28,7 @@ const ERRORS = {
   nameEmpty: "Введіть ім'я",
   emailEmpty: "Введіть вашу пошту",
   emailFormat: "Введіть пошту у форматі name@example.com",
-  messageEmpty: "Напишіть, який процес хочете автоматизувати",
+  messageEmpty: "Розкажіть коротко про задачу",
   messageTooLong: "Повідомлення має бути не довшим за 1000 символів",
 };
 

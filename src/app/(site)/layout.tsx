@@ -9,7 +9,7 @@ import { fontVariables } from "../fonts";
 import "../globals.css";
 
 const siteTitle = `${SITE_NAME} — портфоліо`;
-const siteDescription = "AI-автоматизація рутинних процесів для медіа й невеликих команд.";
+const siteDescription = "Продуктовий і бренд-дизайнер: застосунки, айдентика, дизайн-системи й сайти.";
 
 // Next не зливає openGraph і twitter між layout і сторінкою: сторінка, що задає свій openGraph, замінює цей цілком.
 // Тому сторінки з власним openGraph (кейси) самі повторюють siteName, locale і картинку за замовчуванням.
