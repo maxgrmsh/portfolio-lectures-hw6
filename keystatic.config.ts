@@ -1,8 +1,14 @@
 import { collection, config, fields } from "@keystatic/core";
 
-// Локальний режим: кейси лежать файлами в репозиторії. До GitHub підключимо пізніше.
+// Збірка й живий сайт (NODE_ENV=production): адмінка пише кейси прямо в GitHub, у гілку main.
+// Гілок не створюємо: branchPrefix не задаємо, а в адмінці не натискаємо «New branch».
+// Локально (npm run dev): кейси — файли в теці проєкту, без входу в GitHub.
+const isProduction = process.env.NODE_ENV === "production";
+
 export default config({
-  storage: { kind: "local" },
+  storage: isProduction
+    ? { kind: "github", repo: "maxgrmsh/portfolio-lectures-hw6" }
+    : { kind: "local" },
   locale: "en-US",
   collections: {
     work: collection({

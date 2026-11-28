@@ -45,7 +45,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 
 ## CMS Keystatic
 
-- Пакети: `@keystatic/core` і `@keystatic/next`. Режим поки локальний (`storage: { kind: "local" }`), до GitHub підключимо пізніше.
+- Пакети: `@keystatic/core` і `@keystatic/next`. Сховище залежить від середовища: `npm run dev` — локальні файли (`kind: "local"`), збірка й живий сайт (`NODE_ENV=production`) — GitHub (`kind: "github"`, репозиторій `maxgrmsh/portfolio-lectures-hw6`), збереження одразу в `main`, без гілок (`branchPrefix` не задаємо, «New branch» не користуємося). Змінні (значення вставляє власник у Vercel, не в код): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`; callback у GitHub App: `https://portfolio-lectures-hw6.vercel.app/api/keystatic/github/oauth/callback`. Обробник API створюється під час запиту, щоб збірка проходила без цих змінних.
 - Конфіг — `keystatic.config.ts` у корені. Адмінка — `/keystatic` (англійською), API — `src/app/api/keystatic/[...params]/route.ts`, обгортка адмінки — `src/app/keystatic/`.
 - Колекція «Work» (кейси): кожен кейс — тека `src/content/work/<slug>/` з `index.mdoc` (поля й текст кейсу). Поля: `title` + `slug` (латиниця), `role`, `year`, `order` (за замовчуванням 1), `tags`, `summary`, `cover`, `coverAlt`, `body` (текст з картинками, markdoc), `draft` (за замовчуванням ні), `ogImage` (1200×630).
 - Картинки кейсу (обкладинка, OG, вставлені в текст) лежать у `public/images/work/<slug>/` (Keystatic сам додає теку `<slug>`, плейсхолдера `{slug}` немає) і віддаються як `/images/work/<slug>/…`.
