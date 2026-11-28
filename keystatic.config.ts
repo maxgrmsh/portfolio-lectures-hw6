@@ -4,13 +4,14 @@ import { collection, config, fields } from "@keystatic/core";
 // Гілок не створюємо: branchPrefix не задаємо, а в адмінці не натискаємо «New branch».
 // Локально (npm run dev): кейси — файли в теці проєкту, без входу в GitHub.
 // NEXT_PUBLIC_KEYSTATIC_GITHUB=1 вмикає GitHub-режим і локально: так створюється GitHub App (екран App setup працює лише в dev).
-const isProduction =
+export const isGithubStorage =
   process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
+/** Репозиторій з кейсами: сюди пише адмінка, звідси читає превʼю чернеток. */
+export const GITHUB_REPO = "maxgrmsh/portfolio-lectures-hw6";
+
 export default config({
-  storage: isProduction
-    ? { kind: "github", repo: "maxgrmsh/portfolio-lectures-hw6" }
-    : { kind: "local" },
+  storage: isGithubStorage ? { kind: "github", repo: GITHUB_REPO } : { kind: "local" },
   locale: "en-US",
   collections: {
     work: collection({
@@ -20,6 +21,8 @@ export default config({
       entryLayout: "content",
       format: { contentField: "body" },
       columns: ["order", "draft"],
+      // Пункт «Preview» у меню запису (кнопка «…» поруч із Save): відкриває в новій вкладці сайт у режимі превʼю чернеток.
+      previewUrl: "/api/preview?slug={slug}",
       schema: {
         title: fields.slug({
           name: {

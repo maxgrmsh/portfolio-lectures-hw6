@@ -6,7 +6,8 @@ import { SectionHeader } from "@/components/sections/SectionHeader";
 import { WorkBody } from "@/components/sections/WorkBody";
 import { WorkList } from "@/components/sections/WorkList";
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/site";
-import { getPublishedWork, getPublishedWorks } from "@/lib/work";
+import { isPreviewImage } from "@/lib/preview";
+import { getPublishedWorks, getWorkForRequest } from "@/lib/work";
 
 // Сторінка кейсу чекає на slug з адреси: миттєвий перехід зі статичною оболонкою тут не потрібен.
 export const instant = false;
@@ -22,8 +23,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const work = await getPublishedWork(slug);
-  if (!work) return {};
+  const found = await getWorkForRequest(slug);
+  if (!found) return {};
+  const { work, preview } = found;
 
   const title = `${work.title} — ${SITE_NAME}`;
   const description = work.summary || undefined;
@@ -32,6 +34,9 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const image = work.ogImage
     ? { url: work.ogImage, width: 1200, height: 630, alt: work.title }
     : DEFAULT_OG_IMAGE;
+
+  // Превʼю чернетки не індексуємо й не шерим: лише для власника.
+  if (preview) return { title: `Превʼю: ${title}`, robots: { index: false, follow: false } };
 
   return {
     title,
@@ -48,8 +53,9 @@ const backLink =
 
 export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const work = await getPublishedWork(slug);
-  if (!work) notFound();
+  const found = await getWorkForRequest(slug);
+  if (!found) notFound();
+  const { work } = found;
 
   const others = (await getPublishedWorks()).filter((w) => w.slug !== work.slug).slice(0, OTHER_LIMIT);
   const meta = [work.role, work.year].filter(Boolean).join(" · ");
@@ -83,6 +89,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
               alt={work.coverAlt}
               fill
               priority
+              unoptimized={isPreviewImage(work.cover)}
               sizes="(min-width: 1280px) 1224px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
               className="object-cover"
             />

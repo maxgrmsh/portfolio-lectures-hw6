@@ -49,8 +49,15 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 - Конфіг — `keystatic.config.ts` у корені. Адмінка — `/keystatic` (англійською), API — `src/app/api/keystatic/[...params]/route.ts`, обгортка адмінки — `src/app/keystatic/`.
 - Колекція «Work» (кейси): кожен кейс — тека `src/content/work/<slug>/` з `index.mdoc` (поля й текст кейсу). Поля: `title` + `slug` (латиниця), `role`, `year`, `order` (за замовчуванням 1), `tags`, `summary`, `cover`, `coverAlt`, `body` (текст з картинками, markdoc), `draft` (за замовчуванням ні), `ogImage` (1200×630).
 - Картинки кейсу (обкладинка, OG, вставлені в текст) лежать у `public/images/work/<slug>/` (Keystatic сам додає теку `<slug>`, плейсхолдера `{slug}` немає) і віддаються як `/images/work/<slug>/…`.
-- Читання кейсів у коді — через `@keystatic/core/reader` (`createReader`) лише в `src/lib/work.ts` (`getPublishedWorks`, `getPublishedWork`); чернетки (`draft: true`) на сайті не показуємо ні в списку, ні за прямою адресою. Сторінки: `/work` (список) і `/work/[slug]` (кейс; текст — `sections/WorkBody.tsx`, картинки з реальними розмірами через `image-size`). Читання файлів загорнуте в `use cache` (Cache Components).
+- Читання кейсів у коді — через `@keystatic/core/reader` (`createReader`) лише в `src/lib/work.ts` (`getPublishedWorks`, `getPublishedWork`); чернетки (`draft: true`) відвідувачам не показуємо ні в списку, ні за прямою адресою (404); власник бачить їх у режимі превʼю (нижче). Сторінки: `/work` (список) і `/work/[slug]` (кейс; текст — `sections/WorkBody.tsx`, картинки з реальними розмірами через `image-size`). Читання файлів загорнуте в `use cache` (Cache Components).
 - Адмінка живе в окремій групі `app/(admin)` з власним кореневим layout: без шапки, футера й фонової сітки сайту, на весь екран. Перехід між сайтом і `/keystatic` — повне завантаження сторінки.
+
+## Превʼю чернеток
+
+- Draft Mode Next: вмикає `GET /api/preview?slug=<slug>` (`src/app/api/preview/route.ts`), це пункт «Preview» у меню запису в Keystatic (`previewUrl` колекції `work`); вимикає кнопка «Вийти з превʼю» на плашці (`sections/PreviewBanner.tsx`, у `(site)/layout.tsx` в `Suspense`, серверна дія `disable()`).
+- Захист: у GitHub-режимі потрібна кукі входу в адмінку `keystatic-gh-access-token`, а токен перевіряється через GitHub API на право запису в репозиторій (`tokenCanWrite`). Окремого PAT і секрету в адресі немає. Локально (`npm run dev`) превʼю вмикається без входу.
+- Дані: `src/lib/preview.ts` (`getPreviewSession`). У превʼю кейс читається без `use cache`: у GitHub-режимі з гілки `main` через GitHub API (`createGitHubReader`, токен із кукі), тож збережене в адмінці видно ще до деплою; картинки з GitHub віддає `/api/preview/image`. Списки («Роботи», головна, «Інші роботи») лишаються опублікованими. `use cache`-функції викликають лише без превʼю: `cookies()` у них заборонені.
+- Кукі `__prerender_bypass` змінюється з кожним деплоєм: після нового деплою превʼю треба відкрити знову.
 
 ## Скіли проєкту
 

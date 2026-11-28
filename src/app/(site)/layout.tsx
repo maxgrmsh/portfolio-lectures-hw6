@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ContactDialogProvider } from "@/components/sections/ContactDialog";
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { Footer } from "@/components/sections/Footer";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -38,6 +40,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {/* Вікно заявки спільне для всіх сторінок: його відкриває «Написати» в шапці й кнопки заклику. */}
         <ContactDialogProvider>
+          {/* Плашка превʼю читає кукі запиту, тож стоїть у Suspense: статична оболонка сторінок лишається. */}
+          <Suspense fallback={null}>
+            <PreviewBanner />
+          </Suspense>
           <div className="min-h-dvh bg-grid px-4 md:px-8">
             <div className="mx-auto w-full max-w-page">
               <SiteHeader />

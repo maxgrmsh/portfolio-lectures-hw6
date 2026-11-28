@@ -5,12 +5,11 @@ import Markdoc, { type Node, type RenderableTreeNode, Tag } from "@markdoc/markd
 import { imageSize } from "image-size";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { fetchRepoFile, getPreviewSession, isPreviewImage, previewImageSrc, slugPattern } from "@/lib/preview";
 import { contentCacheLife } from "@/lib/work";
 import keystaticConfig from "../../../keystatic.config";
 
 type Size = { width: number; height: number };
-
-const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Усі картинки тексту: їхні адреси лежать у вузлах `image` дерева Markdoc, у тому порядку, як у адмінці. */
 function collectImageSrcs(node: Node): string[] {
@@ -22,7 +21,19 @@ function collectImageSrcs(node: Node): string[] {
 }
 
 /** Справжні розміри картинки з `public/`. Не вдалося прочитати (чужа адреса, немає файла) — `null`. */
-async function readSize(src: string): Promise<Size | null> {
+async function readSize(src: string, token: string | null): Promise<Size | null> {
+  // Превʼю в GitHub-режимі: файла ще немає в деплої, беремо його з GitHub (src — адреса проксі превʼю).
+  if (token && isPreviewImage(src)) {
+    try {
+      const path = new URL(src, "http://x").searchParams.get("path") ?? "";
+      const file = await fetchRepoFile(`public${path}`, token);
+      if (!file) return null;
+      const { width, height } = imageSize(new Uint8Array(file));
+      return width && height ? { width, height } : null;
+    } catch {
+      return null;
+    }
+  }
   if (!src.startsWith("/") || src.startsWith("//")) return null;
   const publicDir = path.join(process.cwd(), "public");
   const file = path.join(publicDir, src);
@@ -42,7 +53,8 @@ async function readSize(src: string): Promise<Size | null> {
  * Якщо розміру не знайти, картинка лежить у рамці `aspect-video` і вписується цілою (`object-contain`).
  */
 function BodyImage({ src, alt, size }: { src: string; alt: string; size: Size | null }) {
-  const unoptimized = src.toLowerCase().endsWith(".svg");
+  // Картинки превʼю йдуть через наш проксі з кукі: оптимізатор Next їх не отримав би.
+  const unoptimized = src.toLowerCase().endsWith(".svg") || isPreviewImage(src);
   if (!size) {
     return (
       <span className="relative block aspect-video w-full overflow-hidden border-2 border-line bg-line">
@@ -77,13 +89,18 @@ function isImage(node: RenderableTreeNode): node is Tag {
  * Дерево Markdoc → розмітка з токенами дизайн-системи. Блоки йдуть у тому порядку, як у файлі.
  * `h1` з тексту стає `h2`: `h1` на сторінці вже є (назва кейса).
  */
-function render(node: RenderableTreeNode, sizes: Map<string, Size | null>, key: string | number): ReactNode {
+function render(
+  node: RenderableTreeNode,
+  sizes: Map<string, Size | null>,
+  srcMap: Map<string, string>,
+  key: string | number,
+): ReactNode {
   if (node === null || typeof node === "boolean" || node === undefined) return null;
   if (typeof node === "string" || typeof node === "number") return node;
-  if (Array.isArray(node)) return node.map((child, i) => render(child, sizes, i));
+  if (Array.isArray(node)) return node.map((child, i) => render(child, sizes, srcMap, i));
   if (!Tag.isTag(node)) return null;
 
-  const children = node.children.map((child, i) => render(child, sizes, i));
+  const children = node.children.map((child, i) => render(child, sizes, srcMap, i));
   switch (node.name) {
     case "article":
       // Корінь документа: без власної обгортки, блоки лягають у колонку WorkBody.
@@ -91,7 +108,7 @@ function render(node: RenderableTreeNode, sizes: Map<string, Size | null>, key: 
     case "p": {
       // Абзац, у якому лише картинка, стає самою картинкою: блок не можна класти в <p>.
       const only = node.children.length === 1 ? node.children[0] : null;
-      if (only && isImage(only)) return render(only, sizes, key);
+      if (only && isImage(only)) return render(only, sizes, srcMap, key);
       return (
         <p key={key} className={textClass}>
           {children}
@@ -100,7 +117,9 @@ function render(node: RenderableTreeNode, sizes: Map<string, Size | null>, key: 
     }
     case "img": {
       const src = String(node.attributes.src ?? "");
-      return <BodyImage key={key} src={src} alt={String(node.attributes.alt ?? "")} size={sizes.get(src) ?? null} />;
+      return (
+        <BodyImage key={key} src={srcMap.get(src) ?? src} alt={String(node.attributes.alt ?? "")} size={sizes.get(src) ?? null} />
+      );
     }
     case "h1":
     case "h2":
@@ -158,21 +177,48 @@ function render(node: RenderableTreeNode, sizes: Map<string, Size | null>, key: 
   }
 }
 
+type BodyEntry = { body: () => Promise<{ node: Node }> };
+const reader = () => createReader(process.cwd(), keystaticConfig);
+
+/** Розмітка тексту кейса з запису Keystatic. `token` — лише в превʼю (GitHub-режим): тоді картинки беруться з GitHub. */
+async function renderEntry(entry: BodyEntry, token: string | null) {
+  const { node } = await entry.body();
+  const preview = token !== null;
+
+  // Мапа розмірів і замін адрес: ключ — адреса з тексту (`/images/work/...`), у превʼю заміна на проксі.
+  const srcs = [...new Set(collectImageSrcs(node))];
+  const resolved = srcs.map((src) => [src, preview ? (previewImageSrc(src) ?? src) : src] as const);
+  const sizes = new Map(
+    await Promise.all(resolved.map(async ([src, shown]) => [src, await readSize(shown, token)] as const)),
+  );
+  const srcMap = new Map(resolved);
+
+  const tree = Markdoc.transform(node);
+  return <div className="flex max-w-3xl flex-col gap-6">{render(tree, sizes, srcMap, "body")}</div>;
+}
+
 /**
  * Текст кейса: абзаци й картинки в тому порядку, як у адмінці. Читає markdoc із Keystatic і сам знаходить розміри картинок.
- * `use cache`: читання файлів — незакешовані дані; результат (готова розмітка) кладемо в кеш і беремо в статичну оболонку.
+ * Відвідувач отримує опублікований текст із кешу (`PublishedWorkBody`), а власник у режимі превʼю — свіжий, без кешу,
+ * навіть чернетку (у GitHub-режимі з гілки main).
  */
 export async function WorkBody({ slug }: { slug: string }) {
+  const session = await getPreviewSession();
+  if (!session) return <PublishedWorkBody slug={slug} />;
+  if (!slugPattern.test(slug)) return null;
+  const entry = await session.reader.collections.work.read(slug);
+  if (!entry) return null;
+  return renderEntry(entry, session.token);
+}
+
+/**
+ * Опублікований текст. `use cache`: читання файлів — незакешовані дані; результат (готова розмітка) кладемо в кеш і беремо в статичну оболонку.
+ */
+async function PublishedWorkBody({ slug }: { slug: string }) {
   "use cache";
   contentCacheLife();
   if (!slugPattern.test(slug)) return null;
-  const entry = await createReader(process.cwd(), keystaticConfig).collections.work.read(slug);
+  const entry = await reader().collections.work.read(slug);
   if (!entry || entry.draft) return null;
-  const { node } = await entry.body();
-
-  const srcs = [...new Set(collectImageSrcs(node))];
-  const sizes = new Map(await Promise.all(srcs.map(async (src) => [src, await readSize(src)] as const)));
-
-  const tree = Markdoc.transform(node);
-  return <div className="flex max-w-3xl flex-col gap-6">{render(tree, sizes, "body")}</div>;
+  return renderEntry(entry, null);
 }
