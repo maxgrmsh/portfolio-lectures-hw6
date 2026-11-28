@@ -43,6 +43,15 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 
 Картинки компонентів імпортуються статично з `src/assets/` (`import cover from "@/assets/cases/training.jpg"`). Файли з `public/` у Storybook недоступні: `staticDirs` навмисно вимкнено, бо Storybook збирається в `public/storybook`.
 
+## CMS Keystatic
+
+- Пакети: `@keystatic/core` і `@keystatic/next`. Режим поки локальний (`storage: { kind: "local" }`), до GitHub підключимо пізніше.
+- Конфіг — `keystatic.config.ts` у корені. Адмінка — `/keystatic` (англійською), API — `src/app/api/keystatic/[...params]/route.ts`, обгортка адмінки — `src/app/keystatic/`.
+- Колекція «Work» (кейси): кожен кейс — тека `src/content/work/<slug>/` з `index.mdoc` (поля й текст кейсу). Поля: `title` + `slug` (латиниця), `role`, `year`, `order` (за замовчуванням 1), `tags`, `summary`, `cover`, `coverAlt`, `body` (текст з картинками, markdoc), `draft` (за замовчуванням ні), `ogImage` (1200×630).
+- Картинки кейсу (обкладинка, OG, вставлені в текст) лежать у `public/images/work/<slug>/` і віддаються як `/images/work/<slug>/…`.
+- Читання кейсів у коді — через `@keystatic/core/reader` (`createReader`); чернетки (`draft: true`) на сайті не показуємо. Сайт поки кейси з CMS не читає.
+- Адмінка живе всередині спільної шапки й футера сайту (єдиний `app/layout.tsx`).
+
 ## Скіли проєкту
 
 - `storybook` — історії й документація компонентів, налаштування й збірка Storybook.
