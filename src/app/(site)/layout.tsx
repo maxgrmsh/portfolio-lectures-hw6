@@ -3,8 +3,8 @@ import { ContactDialogProvider } from "@/components/sections/ContactDialog";
 import { Footer } from "@/components/sections/Footer";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
-import { fontVariables } from "./fonts";
-import "./globals.css";
+import { fontVariables } from "../fonts";
+import "../globals.css";
 
 const siteTitle = `${SITE_NAME} — портфоліо`;
 const siteDescription = "AI-автоматизація рутинних процесів для медіа й невеликих команд.";

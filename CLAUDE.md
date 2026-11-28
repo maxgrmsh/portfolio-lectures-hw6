@@ -18,7 +18,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 - Одна гілка `main`; кожен пуш у `main` публікує сайт.
 - Ширини курсу → префікси Tailwind: 375 — без префікса, 768 — md:, 1024 — lg:, 1440 — xl: (діє від 1280). sm: і 2xl: не використовуємо.
 - Жодних hex, класів поза `@theme` і значень у квадратних дужках.
-- Шапка і футер — лише в app/layout.tsx, сторінки їх не повторюють.
+- Шапка і футер — лише в `src/app/(site)/layout.tsx` (кореневий layout сайту), сторінки їх не повторюють. Адмінка `/keystatic` має власний кореневий layout `src/app/(admin)/layout.tsx` без шапки, футера й сітки.
 - Секції головної — `src/components/sections/`: це частини сторінки, не компоненти системи. Лише в них (і в `src/app`) можна `max-w-page` і `section`. Шапка секції — `SectionHeader` (номер, мітка, заголовок).
 
 ## Компоненти
@@ -28,7 +28,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 - `Button` — кнопка або посилання-кнопка: `primary` (accent) і `secondary` (межа ink-muted), розміри `md` і `lg`, вимкнений стан з поясненням `disabledReason`.
 - `TextField` — текстове поле з підписом над ним: помилка з іконкою й текстом danger (з прихованим префіксом «Помилка:»), підказка, вимкнений стан; `multiline` — багаторядкове, `autoComplete`, власний `id`.
 - `WorkCard` — картка роботи: обкладинка (статичний імпорт або адреса з `public/`), номер і назва, роль і рік, теги, опис; уся картка — посилання.
-- `Nav` — навігація: ім'я-логотип → `/`, пункти «Роботи» → `/work`, «Про мене» → `/about` і «Контакти» → `/contact`, кнопка праворуч (`ctaHref` або `onCtaClick`; на сайті «Написати» відкриває вікно заявки). Активну сторінку визначає сам через `usePathname` (`aria-current="page"`), пропа `current` немає. До 1024px (375 і 768) пункти за кнопкою «Меню» (disclosure: `aria-expanded`, `aria-controls`, `hidden`, Escape повертає фокус на кнопку, закривається при зміні адреси й після кліку на пункт); поле натискання кнопки й пунктів не менше 44×44. `app/layout.tsx` серверний: клієнтські частини шапки — у `Nav.tsx` і `sections/SiteHeader.tsx`. Історії Nav: `parameters.nextjs.appDirectory: true` і `navigation.pathname`.
+- `Nav` — навігація: ім'я-логотип → `/`, пункти «Роботи» → `/work`, «Про мене» → `/about` і «Контакти» → `/contact`, кнопка праворуч (`ctaHref` або `onCtaClick`; на сайті «Написати» відкриває вікно заявки). Активну сторінку визначає сам через `usePathname` (`aria-current="page"`), пропа `current` немає. До 1024px (375 і 768) пункти за кнопкою «Меню» (disclosure: `aria-expanded`, `aria-controls`, `hidden`, Escape повертає фокус на кнопку, закривається при зміні адреси й після кліку на пункт); поле натискання кнопки й пунктів не менше 44×44. `app/(site)/layout.tsx` серверний: клієнтські частини шапки — у `Nav.tsx` і `sections/SiteHeader.tsx`. Історії Nav: `parameters.nextjs.appDirectory: true` і `navigation.pathname`.
 - `Modal` — модальне вікно на нативному `<dialog>`: заголовок, підзаголовок, картинка ліворуч, хрестик 44×44; Escape і клік по затемненню закривають, фокус повертається на кнопку. Вміст монтується лише у відкритому вікні.
 
 ## Форма заявки
@@ -50,7 +50,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 - Колекція «Work» (кейси): кожен кейс — тека `src/content/work/<slug>/` з `index.mdoc` (поля й текст кейсу). Поля: `title` + `slug` (латиниця), `role`, `year`, `order` (за замовчуванням 1), `tags`, `summary`, `cover`, `coverAlt`, `body` (текст з картинками, markdoc), `draft` (за замовчуванням ні), `ogImage` (1200×630).
 - Картинки кейсу (обкладинка, OG, вставлені в текст) лежать у `public/images/work/<slug>/` (Keystatic сам додає теку `<slug>`, плейсхолдера `{slug}` немає) і віддаються як `/images/work/<slug>/…`.
 - Читання кейсів у коді — через `@keystatic/core/reader` (`createReader`) лише в `src/lib/work.ts` (`getPublishedWorks`, `getPublishedWork`); чернетки (`draft: true`) на сайті не показуємо ні в списку, ні за прямою адресою. Сторінки: `/work` (список) і `/work/[slug]` (кейс; текст — `sections/WorkBody.tsx`, картинки з реальними розмірами через `image-size`). Читання файлів загорнуте в `use cache` (Cache Components).
-- Адмінка живе всередині спільної шапки й футера сайту (єдиний `app/layout.tsx`).
+- Адмінка живе в окремій групі `app/(admin)` з власним кореневим layout: без шапки, футера й фонової сітки сайту, на весь екран. Перехід між сайтом і `/keystatic` — повне завантаження сторінки.
 
 ## Скіли проєкту
 
